@@ -24,7 +24,7 @@ it('immediately replaces the overview with a skeleton while the Codeforces bundl
   const router = createMemoryRouter(routes, { initialEntries: ['/competitive-programming'] })
   const view = render(<RouterProvider router={router} />)
   try {
-    await screen.findByRole('heading', { name: /Think clearly/ })
+    await screen.findByRole('heading', { name: /Algorithms/ })
     expect(document.getElementById('icpc')).not.toBeNull()
     expect(document.getElementById('tutoring-activity')).not.toBeNull()
     for (const [topic, url] of [

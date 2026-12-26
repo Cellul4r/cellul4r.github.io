@@ -1,21 +1,20 @@
 .projects-page {
   position: relative;
   isolation: isolate;
-  background:
-    radial-gradient(ellipse 700px 500px at 85% 220px, rgba(135, 55, 71, .09), transparent),
-    radial-gradient(ellipse 500px 600px at 5% 650px, rgba(83, 157, 108, .1), transparent),
-    linear-gradient(180deg, #fff4dc 0%, #faf8ed 30%, #edf3e8 65%, #f8f0e3 100%);
+  background: transparent;
 }
 
 .projects-page .page-title-row h1 {
-  color: #3b7856;
-  font-size: clamp(3rem, 7vw, 6.5rem);
-  line-height: 1.02;
-  letter-spacing: -.045em;
+  color: var(--summer-ink);
+  font-family: var(--summer-display);
+  font-size: clamp(2.8rem, 6.2vw, 5.2rem);
+  line-height: 1.04;
+  letter-spacing: -.05em;
 }
 
 .projects-page .page-title-row h1 em {
   color: var(--accent-burgundy);
+  font-style: italic;
   -webkit-text-stroke: 0;
 }
 
@@ -26,69 +25,75 @@
   line-height: 1.8;
 }
 
-.projects-page .page-hero > .eyebrow { color: var(--accent-amber); }
-.projects-page .page-hero-icon { color: var(--accent-burgundy); }
+.projects-page .page-hero > .eyebrow {
+  color: var(--accent-burgundy);
+  font-family: 'IBM Plex Mono', monospace;
+}
 
-.projects-page .projects-hero-foliage {
-  position: absolute;
-  top: 12px;
-  right: 0;
-  width: 110px;
-  height: auto;
-  pointer-events: none;
+.projects-page .page-hero-icon {
+  color: var(--summer-orange);
 }
 
 .projects-page .library-label {
-  color: var(--text-secondary);
-  border-color: rgba(31, 87, 61, .2);
-  letter-spacing: .08em;
+  color: var(--summer-muted);
+  border-top: 0;
+  border-bottom-color: var(--summer-rule);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: .75rem;
+  letter-spacing: .06em;
 }
 
 .projects-page .project-card {
-  border-color: rgba(31, 87, 61, .18);
-  border-radius: 12px;
-  background: #fffdf6;
-  box-shadow: 0 12px 30px rgba(52, 71, 42, .07), 0 2px 5px rgba(103, 68, 57, .04);
+  border-color: var(--summer-rule);
+  border-radius: 2px;
+  background: #fff7e4;
+  box-shadow: 3px 4px 0 #d6c39a55;
   transition: border-color .2s, box-shadow .2s;
 }
 
 .projects-page .project-card:is(:hover, :focus-within) {
-  border-color: rgba(135, 55, 71, .42);
-  box-shadow: 0 18px 36px rgba(52, 71, 42, .11), 0 3px 8px rgba(103, 68, 57, .05);
+  border-color: #9b8150;
+  box-shadow: 5px 7px 0 #c9b38555;
 }
 
 .projects-page .project-card h3 {
-  color: var(--text-primary);
-  font-family: Fredoka, 'DM Sans', sans-serif;
+  color: var(--summer-ink);
+  font-family: var(--summer-display);
   font-size: clamp(1.5rem, 2.2vw, 1.9rem);
   line-height: 1.15;
-  letter-spacing: -.025em;
+  letter-spacing: -.03em;
 }
 
-.projects-page .project-card > p {
+.projects-page .project-card-desc {
   color: var(--text-body);
   font-family: var(--font-sans);
-  font-size: 1rem;
-  line-height: 1.7;
+  font-size: .9375rem;
+  line-height: 1.75;
 }
 
 .projects-page .project-eyebrow,
 .projects-page .mono-index,
-.projects-page .project-meta span { color: var(--text-secondary); }
-.projects-page .project-meta { border-top: 1px dashed rgba(31, 87, 61, .23); }
-.projects-page .card-ornament { color: var(--gold); text-shadow: 0 0 12px rgba(185, 120, 22, .16); }
+.projects-page .project-meta span {
+  color: var(--summer-muted);
+}
+
+.projects-page .project-meta {
+  border-top: 1px dashed var(--summer-rule);
+}
 
 .projects-page .tech-badge {
-  color: #365e49;
-  border-color: #d6e1ce;
-  background: #eef3e6;
-  border-radius: 3px;
+  color: var(--summer-olive);
+  border-color: #c6c5a7;
+  background: #efedda;
+  border-radius: 2px;
+  font-size: .75rem;
 }
 
 .projects-page .project-card .text-link {
   color: var(--accent-burgundy);
   font-size: .875rem;
-  letter-spacing: .04em;
+  letter-spacing: .02em;
+  text-transform: none;
 }
 
 .projects-page .text-link:is(:hover, :focus-visible) {
@@ -96,15 +101,13 @@
   text-underline-offset: 4px;
 }
 
-.projects-page a:focus-visible { outline: 3px solid var(--accent-burgundy); outline-offset: 4px; }
-
-@media (min-width: 48rem) {
-  .projects-page .projects-hero-foliage { top: 20px; width: clamp(140px, 17vw, 200px); }
+.projects-page a:focus-visible {
+  outline: 3px solid var(--summer-olive);
+  outline-offset: 4px;
 }
 
 @media (prefers-reduced-motion: reduce) {
   .projects-page .project-card { transition: none; }
-  .projects-page .card-ornament { animation: none; }
   .projects-page .text-link svg { transition: none; }
   .projects-page .text-link:hover svg { transform: none; }
 }

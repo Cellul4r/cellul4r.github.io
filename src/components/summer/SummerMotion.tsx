@@ -3,6 +3,8 @@ import type { PointerEvent, ReactNode } from 'react'
 import { motion, MotionConfig, useMotionValue, useSpring, useTransform } from 'framer-motion'
 
 const SummerMotionContext = createContext({ enabled: false, active: false })
+const PRESS_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1]
+const EDITORIAL_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1]
 
 export function SummerMotionProvider({ children }: { children: ReactNode }) {
   const [enabled, setEnabled] = useState(() => !window.matchMedia('(prefers-reduced-motion: reduce)').matches)
@@ -58,8 +60,90 @@ export function usePaperTilt() {
   return { onPointerMove, onPointerLeave: reset, style: { rotateX: active ? rotateX : 0, rotateY: active ? rotateY : 0, x: active ? x : 0 } }
 }
 
-export function PaperReveal({ children, className }: { children: ReactNode; className?: string }) {
+export function PaperSheet({ children, className }: { children: ReactNode; className?: string }) {
+  const { enabled } = useSummerMotion()
+  const [settled, setSettled] = useState(!enabled)
+  useEffect(() => {
+    if (!enabled) setSettled(true)
+  }, [enabled])
+  return <motion.div
+    className={className}
+    initial={enabled ? { opacity: 0, y: 34, rotateX: 3.5, scale: 0.988 } : false}
+    animate={{ opacity: 1, y: 0, rotateX: 0, scale: 1 }}
+    transition={{ duration: enabled ? 0.9 : 0, ease: PRESS_EASE }}
+    onAnimationComplete={() => setSettled(true)}
+    style={settled ? { transform: 'none' } : { transformOrigin: 'top center' }}
+  >{children}</motion.div>
+}
+
+function PageSheetInner({ animateEntrance, children }: { animateEntrance: boolean; children: ReactNode }) {
+  const { enabled } = useSummerMotion()
+  const shouldAnimate = enabled && animateEntrance
+  const [settled, setSettled] = useState(!shouldAnimate)
+  useEffect(() => {
+    if (!shouldAnimate) setSettled(true)
+  }, [shouldAnimate])
+  return <motion.div
+    className="summer-page-sheet"
+    initial={shouldAnimate ? { opacity: 0, y: 12 } : false}
+    animate={{ opacity: 1, y: 0 }}
+    transition={{ duration: shouldAnimate ? 0.38 : 0, ease: EDITORIAL_EASE }}
+    onAnimationComplete={() => setSettled(true)}
+    style={settled ? { transform: 'none' } : undefined}
+  >{children}</motion.div>
+}
+
+export function PageSheetTransition({ routeKey, children }: { routeKey: string; children: ReactNode }) {
+  const initialKey = useRef(routeKey)
+  const hasNavigated = useRef(false)
+  if (routeKey !== initialKey.current) hasNavigated.current = true
+  return <PageSheetInner key={routeKey} animateEntrance={hasNavigated.current}>{children}</PageSheetInner>
+}
+
+export function EditorialRule({ className = 'summer-ink-rule', delay = 0, inView = false }: { className?: string; delay?: number; inView?: boolean }) {
+  const { enabled } = useSummerMotion()
+  const animateInView = inView && enabled && typeof IntersectionObserver !== 'undefined'
+  if (inView) {
+    return <motion.div
+      aria-hidden="true"
+      className={className}
+      initial={animateInView ? { scaleX: 0 } : false}
+      whileInView={animateInView ? { scaleX: 1 } : undefined}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: animateInView ? 0.7 : 0, delay: animateInView ? delay : 0, ease: EDITORIAL_EASE }}
+      style={{ transformOrigin: 'left center' }}
+    />
+  }
+  return <motion.div
+    aria-hidden="true"
+    className={className}
+    initial={enabled ? { scaleX: 0 } : false}
+    animate={{ scaleX: 1 }}
+    transition={{ duration: enabled ? 0.7 : 0, delay: enabled ? delay : 0, ease: EDITORIAL_EASE }}
+    style={{ transformOrigin: 'left center' }}
+  />
+}
+
+export function MaskedInkLine({ children, className, delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
+  const { enabled } = useSummerMotion()
+  return <span className={className ? `summer-ink-mask ${className}` : 'summer-ink-mask'}>
+    <motion.span
+      style={{ display: 'block' }}
+      initial={enabled ? { y: '105%', opacity: 0 } : false}
+      animate={{ y: '0%', opacity: 1 }}
+      transition={{ duration: enabled ? 0.72 : 0, delay: enabled ? delay : 0, ease: PRESS_EASE }}
+    >{children}</motion.span>
+  </span>
+}
+
+export function PaperReveal({ children, className, delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
   const { enabled } = useSummerMotion()
   const reveal = enabled && typeof IntersectionObserver !== 'undefined'
-  return <motion.div className={className} initial={reveal ? { y: 20, rotate: .4 } : false} whileInView={reveal ? { y: 0, rotate: 0 } : undefined} viewport={{ once: true, amount: .1 }} transition={{ duration: .6, ease: [.22, 1, .36, 1] }}>{children}</motion.div>
+  return <motion.div
+    className={className}
+    initial={reveal ? { opacity: 0, y: 20 } : false}
+    whileInView={reveal ? { opacity: 1, y: 0 } : undefined}
+    viewport={{ once: true, amount: 0.12 }}
+    transition={{ duration: reveal ? 0.62 : 0, delay: reveal ? delay : 0, ease: EDITORIAL_EASE }}
+  >{children}</motion.div>
 }

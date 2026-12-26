@@ -22,27 +22,39 @@ function setup(path = '/') {
   return { router, scroll, close: () => { view.unmount(); router.dispose() } }
 }
 
-it('presents real portfolio evidence with complete navigation and a section index before contact', () => {
+it('presents real portfolio evidence with complete navigation, technical tracks, all projects, and a section index before contact', () => {
   const app = setup()
   try {
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(profile.name)
     expect(screen.getAllByRole('heading', { level: 2 }).map(heading => heading.textContent)).toEqual([
-      'Curious about how everything works.', 'A place for every session.', 'More in this edition.', 'Your next teammate?',
+      'Building reliable software and the systems underneath.',
+      'Three engineering tracks, backed by algorithms.',
+      'Preventing double-booking on the last seat.',
+      'Explore the full archive.',
+      'Get in touch.',
     ])
     expect(screen.getByText(profile.headline)).toBeTruthy()
     expect(screen.getByText('4 people')).toBeTruthy()
     expect(screen.getByText('2nd')).toBeTruthy()
     expect(screen.getByText('First Runner-Up')).toBeTruthy()
+    expect(screen.getByText('Built & practiced')).toBeTruthy()
+    expect(screen.getByText('Currently exploring')).toBeTruthy()
+    expect(screen.getByText('Fundamentals & labs')).toBeTruthy()
+    for (const tech of ['Python', 'Go', 'FastAPI', 'PostgreSQL', 'Docker']) {
+      expect(screen.getAllByText(tech).length).toBeGreaterThan(0)
+    }
+    for (const projectTitle of ['Noona Appointment', 'LLM Financial Advisor', 'Typing VS Demon']) {
+      expect(screen.getByText(projectTitle)).toBeTruthy()
+    }
     expect(screen.queryByText('Currently exploring Azure & computer networking.')).toBeNull()
     expect(screen.getByText('Concept illustration')).toBeTruthy()
-    expect(screen.getByText(/interested in building scalable software/)).toBeTruthy()
     const navigation = screen.getByRole('navigation', { name: 'Primary navigation' })
     for (const [label, path] of [['Projects', '/projects'], ['Articles', '/articles'], ['Competitive Programming', '/competitive-programming'], ['Contact', '/#contact']]) {
       expect(within(navigation).getByRole('link', { name: label }).getAttribute('href')).toBe(path)
     }
-    const index = screen.getByRole('region', { name: 'More in this edition.' })
+    const index = screen.getByRole('region', { name: 'Explore the full archive.' })
     expect(within(index).getAllByRole('link')).toHaveLength(3)
-    expect(index.compareDocumentPosition(screen.getByRole('region', { name: 'Your next teammate?' })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
+    expect(index.compareDocumentPosition(screen.getByRole('region', { name: 'Get in touch.' })) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy()
     expect(screen.getByRole('img', { name: 'Theerada Siri' })).toBeTruthy()
   } finally { app.close() }
 })
@@ -53,7 +65,8 @@ it('scrolls to the feature and navigates to the current case study', async () =>
     fireEvent.click(screen.getByRole('link', { name: 'Read the feature' }))
     expect(app.router.state.location.hash).toBe('#feature')
     expect(app.scroll.mock.contexts.at(-1)).toBe(document.getElementById('feature'))
-    fireEvent.click(screen.getByRole('link', { name: 'Read case study' }))
+    const feature = screen.getByRole('region', { name: 'Preventing double-booking on the last seat.' })
+    fireEvent.click(within(feature).getAllByRole('link', { name: 'Read case study' })[0])
     await screen.findByRole('heading', { name: 'Noona case study' })
     expect(app.router.state.location.pathname).toBe('/projects/noona-appointment')
   } finally { app.close() }
@@ -131,10 +144,10 @@ it.each([true, false])('keeps contact usable when copying email succeeds: %s', a
   Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText } })
   const app = setup()
   try {
-    const contact = screen.getByRole('region', { name: 'Your next teammate?' })
-    expect(within(contact).getByRole('link', { name: 'Send a hello' }).getAttribute('href')).toBe(`mailto:${profile.email}`)
+    const contact = screen.getByRole('region', { name: 'Get in touch.' })
+    expect(within(contact).getByRole('link', { name: 'Send an email' }).getAttribute('href')).toBe(`mailto:${profile.email}`)
     fireEvent.click(within(contact).getByRole('button', { name: 'Copy email address' }))
-    await within(contact).findByText(succeeds ? 'Email copied. Say hello!' : 'Copy unavailable. Use “Send a hello” to email me.')
+    await within(contact).findByText(succeeds ? 'Email copied. Looking forward to connecting!' : 'Copy unavailable. Use “Send an email” to email me.')
     expect(writeText).toHaveBeenCalledWith(profile.email)
   } finally {
     app.close()

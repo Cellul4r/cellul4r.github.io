@@ -26,13 +26,18 @@ export default function ArticlesPage() {
     <div className="articles-page">
       <header className="container articles-hero">
         <div className="articles-hero-copy">
-          <p className="articles-kicker"><NotebookPen size={18} aria-hidden="true" /> My learning notebook</p>
+          <p className="articles-kicker"><NotebookPen size={16} aria-hidden="true" /> Technical writing &amp; study notes</p>
           <h1>Articles &amp;<br />field notes.</h1>
-          <p>Making sense of software, systems, and algorithms.<br className="articles-desktop-break" /> A place for explanations, questions, and things I learn along the way.</p>
+          <p>Interactive explainers and study notes on algorithms, computational complexity, and software systems.</p>
         </div>
-        <div className="articles-notebook" aria-hidden="true">
-          <div className="notebook-page"><BookOpen strokeWidth={1.25} /><span>Ideas worth<br />exploring.</span><i /><i /><i /></div>
-        </div>
+        <aside className="articles-index-card" aria-label="Archive summary">
+          <span className="articles-index-eyebrow">Archive index</span>
+          <dl>
+            <div><dt>Published entries</dt><dd>{articles.length}</dd></div>
+            <div><dt>Languages</dt><dd>Thai · English</dd></div>
+            <div><dt>Topics indexed</dt><dd>{topics.length}</dd></div>
+          </dl>
+        </aside>
       </header>
 
       <section className="container articles-library" aria-label="Article library">

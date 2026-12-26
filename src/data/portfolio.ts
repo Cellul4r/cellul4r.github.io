@@ -68,6 +68,9 @@ export const projects: Project[] = [
     decision: 'Keep the capacity decision inside a database transaction and lock the relevant row so concurrent requests resolve in a consistent order.',
     contribution: 'I led system and database design, worked across the Vue and FastAPI layers, and helped implement the registration rules with the team.',
     note: 'Docker was used for a consistent containerized development environment.',
+    repositoryUrl: 'https://github.com/Cellul4r/noona-appointment-web-app',
+    liveUrl: 'https://noona-appointment.vercel.app/',
+    liveLabel: 'Live site',
   },
   {
     slug: 'llm-financial-advisor',
@@ -91,6 +94,7 @@ export const projects: Project[] = [
     decision: 'Expose Python functions through schemas so the model can select tools and extract arguments, then return tool results to the model for explanation. Keep calculation rules separate from the chat layer.',
     contribution: 'I primarily owned the Thai personal-income tax calculator and its schema. I created 13 Thai and English scenarios with AI-agent assistance and manually inspected function selection, arguments, and responses. The function-calling architecture and ToolExecutor were shared team work.',
     note: 'Educational team project. The live demo is currently unavailable; source code and presentation materials are public. Calculation rules and stored rates are not verified for current financial use.',
+    repositoryUrl: 'https://github.com/Cellul4r/llm-financial-advisor',
   },
   {
     slug: 'typing-vs-demon',
@@ -113,6 +117,9 @@ export const projects: Project[] = [
     challenge: 'Enemy spawning, input matching, collisions, scoring, and difficulty all evolve together during a live game loop.',
     decision: 'Use focused object hierarchies and a dedicated Wave subsystem so progression logic stays separate from individual entity behavior.',
     contribution: 'I implemented much of the core architecture and gameplay, including the Wave subsystem. I planned a GameState redesign and delegated its implementation to a teammate.',
+    repositoryUrl: 'https://github.com/Cellul4r/typing_vs_demon_game',
+    liveUrl: 'https://cellul4r.github.io/typing_vs_demon_game/',
+    liveLabel: 'Play game',
   },
 ]
 

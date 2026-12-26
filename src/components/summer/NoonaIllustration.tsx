@@ -28,6 +28,6 @@ export function NoonaIllustration() {
       <g transform="rotate(8 465 299)"><path d="M371 266h187v25a9 9 0 000 18v25H371v-25a9 9 0 000-18Z" fill="#fbf1d8" stroke="#a98b57" strokeWidth="1.5" /><path d="M406 271v58" stroke="#c6af7e" strokeDasharray="3 4" /><text x="422" y="307" fill="#6e542c" fontSize="16" fontFamily="'DM Sans', sans-serif">WAITLIST</text></g>
       <g fill="none" stroke="#9e5d2c" strokeWidth="2"><path d="M511 73v26m-13-13h26M79 325v18m-9-9h18" /><circle cx="537" cy="351" r="5" /></g>
     </svg>
-    <p className="summer-art-caption">A session, a seat, a little order.<span>Concept illustration</span></p>
+    <p className="summer-art-caption">Transactional booking &amp; waitlist states.<span>Concept illustration</span></p>
   </div>
 }

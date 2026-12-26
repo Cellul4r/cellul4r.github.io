@@ -1,38 +1,98 @@
 import { motion } from 'framer-motion'
-import { ArrowDown, ArrowUpRight, Sun } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, Compass } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import anyaFace from '../../assets/anya-nav-friendly.png'
 import portrait from '../../assets/theerada-profile.webp'
-import { contests, profile } from '../../data/portfolio'
-import { usePaperTilt, useSummerMotion, useSummerScene } from './SummerMotion'
+import { contests, profile, projects } from '../../data/portfolio'
+import { EditorialRule, MaskedInkLine, usePaperTilt, useSummerMotion, useSummerScene } from './SummerMotion'
+
+const PRESS_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1]
 
 export function SummerCover() {
   const { enabled } = useSummerMotion()
   const { ref, moving } = useSummerScene()
   const tilt = usePaperTilt()
-  const contest = contests.find(entry => entry.id === 'icpc-thailand-national-2026')
+  const icpc2026 = contests.find(entry => entry.id === 'icpc-thailand-national-2026')
+  const icpc2025 = contests.find(entry => entry.id === 'icpc-thailand-national-2025')
   return <section className="summer-cover" id="cover" aria-labelledby="summer-name">
-    <div className="summer-cover-edition"><span><Sun size={15} aria-hidden="true" />The summer edition</span><span>A personal portfolio</span></div>
-    <h1 className="summer-masthead" id="summer-name">{profile.name}</h1>
-    <div className="summer-cover-byline" id="skills"><span>{profile.role}</span><span>{profile.headline}</span></div>
+    <motion.div
+      className="summer-cover-edition"
+      initial={enabled ? { opacity: 0, y: 8 } : false}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: enabled ? 0.5 : 0, delay: enabled ? 0.06 : 0, ease: PRESS_EASE }}
+    >
+      <span><Compass size={14} aria-hidden="true" />Chiang Mai University · Computer Science</span>
+      <span>Open to internships</span>
+    </motion.div>
+    <EditorialRule className="summer-ink-rule" delay={0.08} />
+    <h1 className="summer-masthead" id="summer-name">
+      <MaskedInkLine delay={0.16}>{profile.name}</MaskedInkLine>
+    </h1>
+    <EditorialRule className="summer-ink-rule" delay={0.22} />
+    <motion.div
+      className="summer-cover-byline"
+      initial={enabled ? { opacity: 0 } : false}
+      animate={{ opacity: 1 }}
+      transition={{ duration: enabled ? 0.45 : 0, delay: enabled ? 0.3 : 0, ease: PRESS_EASE }}
+    >
+      <span>{profile.role}</span>
+      <span>{profile.headline}</span>
+    </motion.div>
     <div ref={ref} className="summer-cover-grid">
-      <div className="summer-cover-copy">
-        <p className="summer-kicker">A mind that likes to wander</p>
-        <h2>Curious about how everything works.</h2>
-        <p className="summer-introduction">Hi, I’m Theerada! I’m a Computer Science student interested in building scalable software and understanding the systems behind it. I’m also exploring cloud infrastructure and computer networks, and I enjoy solving algorithmic problems through competitive programming.</p>
-        <Link className="summer-button" to="/#feature" preventScrollReset>Read the feature<ArrowDown size={17} aria-hidden="true" /></Link>
-        <div className="summer-cover-links"><a href={`mailto:${profile.email}`}>Email me</a><a href={profile.github} target="_blank" rel="noreferrer">GitHub<ArrowUpRight size={13} aria-hidden="true" /></a>{profile.resumeUrl && <a href={profile.resumeUrl} target="_blank" rel="noreferrer">Resume<ArrowUpRight size={13} aria-hidden="true" /></a>}</div>
-      </div>
+      <motion.div
+        className="summer-cover-copy"
+        initial={enabled ? { opacity: 0, y: 18 } : false}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: enabled ? 0.65 : 0, delay: enabled ? 0.38 : 0, ease: PRESS_EASE }}
+      >
+        <p className="summer-kicker">Software · Systems · Algorithms</p>
+        <h2>Building reliable software and the systems underneath.</h2>
+        <p className="summer-introduction">I’m a Computer Science student building full-stack software, exploring cloud infrastructure and computer networks, and competing in algorithmic problem solving.</p>
+        <div className="summer-cover-actions">
+          <Link className="summer-button" to="/#feature" preventScrollReset>Read the feature<ArrowDown size={17} aria-hidden="true" /></Link>
+          <Link className="summer-button-quiet" to="/competitive-programming">Competitive programming<ArrowUpRight size={16} aria-hidden="true" /></Link>
+        </div>
+        <div className="summer-cover-links">
+          <a href={`mailto:${profile.email}`}>Email me</a>
+          <a href={profile.github} target="_blank" rel="noreferrer">GitHub<ArrowUpRight size={13} aria-hidden="true" /></a>
+          {profile.resumeUrl && <a href={profile.resumeUrl} target="_blank" rel="noreferrer">Resume<ArrowUpRight size={13} aria-hidden="true" /></a>}
+        </div>
+      </motion.div>
       <div className="summer-portrait-stage" onPointerMove={tilt.onPointerMove} onPointerLeave={tilt.onPointerLeave}>
         <motion.div className="summer-sun-disc" aria-hidden="true" animate={moving ? { rotate: [0, 8, 0] } : { rotate: 0 }} transition={{ duration: moving ? 18 : 0, repeat: moving ? Infinity : 0, ease: 'easeInOut' }}><svg viewBox="0 0 200 200" fill="none" focusable="false"><circle cx="100" cy="100" r="69" />{Array.from({ length: 16 }, (_, i) => <path key={i} d="M100 5v13" transform={`rotate(${i * 22.5} 100 100)`} />)}</svg></motion.div>
-        <motion.figure className="summer-portrait" style={tilt.style} initial={enabled ? { y: 12, rotate: -2 } : false} animate={{ y: 0, rotate: -2 }} transition={{ duration: .7, ease: [.22, 1, .36, 1] }}>
+        <motion.figure
+          className="summer-portrait"
+          style={tilt.style}
+          initial={enabled ? { opacity: 0, y: 22, rotate: -4.5 } : false}
+          animate={{ opacity: 1, y: 0, rotate: -2 }}
+          transition={{ duration: enabled ? 0.72 : 0, delay: enabled ? 0.42 : 0, ease: PRESS_EASE }}
+        >
           <div className="summer-portrait-print"><img src={portrait} alt="Theerada Siri" width={1540} height={2048} fetchPriority="high" /></div>
-          <figcaption><span>The person behind the projects.</span><span aria-hidden="true">TS.</span></figcaption>
+          <figcaption><span>Theerada Siri · Chiang Mai University</span><span aria-hidden="true">TS.</span></figcaption>
         </motion.figure>
-        <div className="summer-margin-note"><svg viewBox="0 0 80 60" fill="none" aria-hidden="true" focusable="false"><path d="M7 6c48-10 63 17 39 36m-4-14 2 17 17-5" /></svg><p>Summer edition.<br />I’m happier when it’s warm.</p></div>
-        <span className="summer-anya-sticker" aria-hidden="true"><img src={anyaFace} width={60} height={60} alt="" /></span>
       </div>
     </div>
-    <div className="summer-cover-foot">{contest && <><p>From the contest floor<strong>{contest.placement}</strong></p><Link to="/competitive-programming"><span className="summer-result-rank">{contest.rank}</span><span>{contest.field}<br />ICPC Thailand {contest.year}</span><ArrowUpRight size={17} aria-hidden="true" /></Link></>}</div>
+    <motion.div
+      className="summer-cover-ledger"
+      initial={enabled ? { opacity: 0, y: 12 } : false}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: enabled ? 0.55 : 0, delay: enabled ? 0.62 : 0, ease: PRESS_EASE }}
+    >
+      {icpc2026 && <Link to="/competitive-programming#icpc" className="summer-ledger-cell">
+        <span className="summer-result-rank">{icpc2026.rank}</span>
+        <span><strong>{icpc2026.placement}</strong>ICPC Thailand {icpc2026.year} ({icpc2026.field})</span>
+      </Link>}
+      {icpc2025 && <Link to="/competitive-programming#icpc" className="summer-ledger-cell">
+        <span className="summer-result-rank">{icpc2025.rank}</span>
+        <span><strong>{icpc2025.placement}</strong>ICPC Thailand {icpc2025.year} ({icpc2025.field})</span>
+      </Link>}
+      <Link to="/projects" className="summer-ledger-cell">
+        <span className="summer-result-rank">{String(projects.length).padStart(2, '0')}</span>
+        <span><strong>Completed team projects</strong>Full-stack · LLM tools · Java OOP</span>
+      </Link>
+      <Link to="/competitive-programming#tutoring-activity" className="summer-ledger-cell">
+        <span className="summer-result-rank">5–20</span>
+        <span><strong>Weekly CP tutoring &amp; TA</strong>University students per session</span>
+      </Link>
+    </motion.div>
   </section>
 }

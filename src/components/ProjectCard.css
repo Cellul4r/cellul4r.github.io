@@ -1,3 +1,21 @@
+.project-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+.project-highlights {
+  display: grid;
+  gap: 7px;
+  margin: 0 0 20px;
+  padding-left: 18px;
+  font-size: .875rem;
+  line-height: 1.65;
+  color: var(--text-body);
+}
+.project-highlights li::marker {
+  color: var(--summer-olive);
+}
 .project-card-footer {
   display: flex;
   align-items: flex-end;
@@ -5,13 +23,40 @@
   gap: 12px;
   margin-top: auto;
   padding-top: 20px;
+  border-top: 1px dashed var(--summer-rule);
 }
-.project-card .project-card-footer > .project-card-link { min-width: 0; margin: 0; padding-block: 0; }
+.project-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 18px;
+  min-width: 0;
+}
+.project-card .project-card-actions > .project-card-link {
+  min-width: 0;
+  margin: 0;
+  padding-block: 0;
+}
+.project-ext-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  color: var(--summer-ink);
+  font-size: .8125rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--summer-rule);
+}
+.project-ext-link:hover {
+  text-decoration-color: var(--summer-ink);
+}
 .project-card-sprite {
   display: block;
-  flex: 0 0 64px;
-  width: 64px;
-  height: 64px;
+  flex: 0 0 56px;
+  width: 56px;
+  height: 56px;
   object-fit: contain;
   image-rendering: pixelated;
   pointer-events: none;

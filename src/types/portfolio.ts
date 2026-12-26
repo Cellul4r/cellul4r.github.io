@@ -38,6 +38,9 @@ export interface Project {
   decision: string
   contribution: string
   note?: string
+  repositoryUrl?: string
+  liveUrl?: string
+  liveLabel?: string
 }
 
 export interface Contest {
